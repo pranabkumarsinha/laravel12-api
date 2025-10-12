@@ -78,18 +78,20 @@ class BlogCategoryController extends Controller
         $category = BlogCategory::find($id);
 
         if ($category) {
+
             $category->name = $request->name;
             $category->slug = Str::slug($request->name);
             $category->save();
 
             return response()->json([
                 'status'  => 'success',
-                'message' => 'Category edited successfully',
+                'message' => 'Category editted successfully',
             ], 201);
+
         } else {
             return response()->json([
                 'status'  => 'fail',
-                'message' => 'Category not found',
+                'message' => 'Category Not Found',
             ], 404);
         }
     }
