@@ -6,6 +6,7 @@ use App\Models\Comment;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Http\JsonResponse;
+use Illuminate\Support\Facades\Auth;
 
 class CommentController extends Controller
 {
@@ -42,7 +43,7 @@ class CommentController extends Controller
         }
 
         $data['post_id'] = $request->post_id;
-        $data['user_id'] = auth()->id;
+        $data['user_id'] = Auth::id();
         $data['content'] = $request->content;
 
         Comment::create($data); // It will create new record in DB
