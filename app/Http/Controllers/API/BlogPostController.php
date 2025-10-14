@@ -17,7 +17,8 @@ class BlogPostController extends Controller
      */
     public function index()
     {
-        $posts = BlogPost::with('seo_data')->get();
+        //$posts = BlogPost::with('seo_data')->get();
+        $posts = BlogPost::get();
 
         return response()->json([
             'status' => 'success',

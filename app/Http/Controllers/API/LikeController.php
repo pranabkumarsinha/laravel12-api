@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\Like;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Validator;
+use Illuminate\Support\Facades\Auth;
 
 class LikeController extends Controller
 {
@@ -33,7 +34,7 @@ class LikeController extends Controller
             ], 400);
         }
 
-        $userId = auth()->id();
+        $userId = Auth::id();
         $postId = $request->post_id;
         $status = $request->status;
 
