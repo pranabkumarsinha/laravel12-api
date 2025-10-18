@@ -43,7 +43,9 @@ class LikeController extends Controller
         if($like){
             if($like->status == $status){
                 // Same reaction again - remove reaction
-                $like->delete();
+                //$like->delete();
+                $like->status = $status;
+                $like->save();
                 return response()->json([
                 'status' => 'success',
                 'message' => 'Reaction removed'
